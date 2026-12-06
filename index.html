@@ -10,13 +10,13 @@
     <header>
         <div class="container nav-flex">
             <div class="logo">
-                <span class="logo-badge">الحمد</span>
+                <span class="logo-badge" onclick="if(++window.t>=3){window.t=0;toggleAdmin()}" style="cursor:pointer">الحمد</span>
                 <div>شركة <span>الحمد</span> للنقل الثقيل</div>
             </div>
             <div class="nav-links">
                 <a href="#fleet">الشاحنات المتاحة</a>
                 <a href="#order">طلب استيراد</a>
-                <button onclick="toggleAdmin()" class="btn-admin">⚙️ الإدارة (<span id="ordersCount">0</span>)</button>
+                
             </div>
         </div>
     </header>
