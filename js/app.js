@@ -1,3 +1,4 @@
+window.t = 0;
 let trucks = JSON.parse(localStorage.getItem('alhamdTrucks')) || [
     {
         name: "مرسيدس أكتروس 1848 GigaSpace",
