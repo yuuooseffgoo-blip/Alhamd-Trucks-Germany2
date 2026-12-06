@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>شركة الحمد | استيراد شاحنات النقل الثقيل من ألمانيا</title>
+    <script src="https://tailwindcss.com"></script>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        body { font-family: 'Cairo', sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-900 text-white">
+
+    <!-- الهيدر -->
+    <header class="bg-slate-950 border-b border-slate-800 sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <span class="bg-amber-500 text-slate-950 font-black px-3 py-1 rounded text-xl">الحمد</span>
+                <h1 class="text-xl md:text-2xl font-bold tracking-wide">شركة <span class="text-amber-500">الحمد</span> للنقل الثقيل</h1>
+            </div>
+            <nav class="hidden md:flex gap-6 text-slate-300 font-semibold">
+                <a href="#fleet" class="hover:text-amber-500 transition">الشاحنات المتاحة</a>
+                <a href="#order" class="hover:text-amber-500 transition">طلب استيراد خاص</a>
+                <a href="#admin" onclick="toggleAdmin()" class="text-amber-500 hover:underline">لوحة الإدارة</a>
+            </nav>
+            <button onclick="toggleAdmin()" class="md:hidden bg-amber-500 text-slate-950 px-3 py-1 rounded font-bold text-sm">الإدارة</button>
+        </div>
+    </header>
+
+    <!-- البانر الرئيسي -->
+    <section class="relative bg-gradient-to-l from-slate-950 via-slate-900 to-slate-800 py-16 border-b border-slate-800">
+        <div class="container mx-auto px-4 text-center max-w-3xl">
+            <span class="bg-amber-500/10 text-amber-400 border border-amber-500/30 px-4 py-1 rounded-full text-sm font-semibold">استيراد مباشر من ألمانيا 🇩🇪 إلى مصر 🇪🇬</span>
+            <h2 class="text-4xl md:text-5xl font-black mt-4 mb-6 leading-tight">شركة الحمد لاستيراد أقوى شاحنات النقل الثقيل من ألمانيا</h2>
+            <p class="text-slate-400 text-lg mb-8">نوفر لك فحص فني شامل في ألمانيا، شحن بحري مؤمّن، وتخليص جمركي حتى باب شركتك بأعلى معايير الثقة والأمان.</p>
+            <div class="flex justify-center gap-4">
+                <a href="#fleet" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-6 py-3 rounded-lg transition">تصفح الأسطول</a>
+                <a href="#order" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 font-bold px-6 py-3 rounded-lg transition">اطلب شاحنة بمواصفاتك</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- لوحة الإدارة (مخفية افتراضياً) -->
+    <section id="admin" class="hidden bg-slate-800 border-b border-amber-500 py-10">
+        <div class="container mx-auto px-4 max-w-2xl">
+            <div class="flex justify-between items-center mb-6">
+                <h3 class="text-2xl font-bold text-amber-400">⚙️ لوحة تحكم شركة الحمد (إضافة شاحنة)</h3>
+                <button onclick="toggleAdmin()" class="text-slate-400 hover:text-white">إغلاق ✖</button>
+            </div>
+            <form id="addTruckForm" class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-900 p-6 rounded-xl border border-slate-700">
+                <input type="text" id="tName" placeholder="اسم الشاحنة (مثال: مرسيدس أكتروس 1848)" required class="bg-slate-800 border border-slate-700 rounded p-3 text-white">
+                <input type="number" id="tYear" placeholder="سنة الصنع (مثال: 2021)" required class="bg-slate-800 border border-slate-700 rounded p-3 text-white">
+                <input type="text" id="tKm" placeholder="المسافة المقطوعة (مثال: 320,000 كم)" required class="bg-slate-800 border border-slate-700 rounded p-3 text-white">
+                <input type="text" id="tPower" placeholder="قوة المحرك (مثال: 480 حصان - Euro 6)" required class="bg-slate-800 border border-slate-700 rounded p-3 text-white">
+                <input type="text" id="tPrice" placeholder="السعر التقريبي (مثال: 68,000 يورو)" required class="bg-slate-800 border border-slate-700 rounded p-3 text-white">
+                <input type="url" id="tImg" placeholder="رابط صورة الشاحنة (اختياري)" class="bg-slate-800 border border-slate-700 rounded p-3 text-white">
+                <button type="submit" class="md:col-span-2 bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold py-3 rounded-lg transition">نشر الشاحنة في معرض شركة الحمد</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- معرض الشاحنات -->
+    <section id="fleet" class="py-16 container mx-auto px-4">
+        <div class="flex flex-col md:flex-row justify-between items-center mb-10 gap-4">
+            <h3 class="text-3xl font-bold border-r-4 border-amber-500 pr-3">الشاحنات المتاحة حالياً لدى شركة الحمد</h3>
+            <input type="text" id="searchInput" onkeyup="filterTrucks()" placeholder="ابحث بالماركة أو الموديل..." class="bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 w-full md:w-72 text-white focus:outline-none focus:border-amber-500">
+        </div>
+
+        <div id="trucksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- يتم توليد الكروت هنا بواسطة الجافاسكريبت -->
+        </div>
+    </section>
+
+    <!-- نموذج طلب استيراد خاص -->
+    <section id="order" class="bg-slate-950 py-16 border-t border-slate-800">
+        <div class="container mx-auto px-4 max-w-2xl">
+            <h3 class="text-3xl font-bold text-center mb-2">اطلب استيراد شاحنة بمواصفات خاصة</h3>
+            <p class="text-slate-400 text-center mb-8">حدد مواصفاتك وسيتواصل معك فريق شركة الحمد في ألمانيا ومصر بأفضل العروض</p>
+            
+            <form onsubmit="submitOrder(event)" class="bg-slate-900 p-6 md:p-8 rounded-2xl border border-slate-800 space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm text-slate-400 mb-1">الماركة المفضلة</label>
+                        <select id="oBrand" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 text-white">
+                            <option>مرسيدس بنز (Mercedes-Benz)</option>
+                            <option>مان (MAN)</option>
+                            <option>سكانيا (Scania)</option>
+                            <option>فولفو (Volvo)</option>
+                            <option>داف (DAF)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm text-slate-400 mb-1">نظام الجر</label>
+                        <select id="oAxle" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 text-white">
+                            <option>4x2 (رأس جرار قياسي)</option>
+                            <option>6x2 (دنجل)</option>
+                            <option>6x4 (شاق / قلاب)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <input type="text" id="oName" placeholder="الاسم بالكامل" required class="bg-slate-800 border border-slate-700 rounded-lg p-3 text-white">
+                    <input type="tel" id="oPhone" placeholder="رقم الواتساب للتواصل" required class="bg-slate-800 border border-slate-700 rounded-lg p-3 text-white">
+                </div>
+                <textarea id="oNotes" rows="3" placeholder="مواصفات إضافية (سنة الصنع، الكابينة، ريتاردر، الميزانية التقريبية...)" class="w-full bg-slate-800 border border-slate-700 rounded-lg p-3 text-white"></textarea>
+                <button type="submit" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-lg transition text-lg">إرسال الطلب إلى شركة الحمد عبر واتساب</button>
+            </form>
+        </div>
+    </section>
+
+    <footer class="bg-slate-950 border-t border-slate-900 py-6 text-center text-slate-500 text-sm">
+        جميع الحقوق محفوظة © 2026 شركة الحمد لاستيراد شاحنات النقل الثقيل من ألمانيا
+    </footer>
+
+    <script>
+        let trucks = JSON.parse(localStorage.getItem('alhamdTrucks')) || [
+            {
+                name: "مرسيدس أكتروس 1848 GigaSpace",
+                year: 2021,
+                km: "295,000 كم",
+                power: "480 حصان - Euro 6",
+                price: "72,500 يورو",
+                img: "https://unsplash.com"
+            },
+            {
+                name: "مان TGX 18.510 GX",
+                year: 2022,
+                km: "210,000 كم",
+                power: "510 حصان - ريتاردر",
+                price: "76,000 يورو",
+                img: "https://unsplash.com"
+            },
+            {
+                name: "سكانيا R450 Highline",
+                year: 2020,
+                km: "380,000 كم",
+                power: "450 حصان - Euro 6",
+                price: "64,000 يورو",
+                img: "https://unsplash.com"
+            }
+        ];
+
+        function renderTrucks(data = trucks) {
+            const grid = document.getElementById('trucksGrid');
+            grid.innerHTML = data.map((t) => `
+                <div class="bg-slate-800 rounded-2xl overflow-hidden border border-slate-700 hover:border-amber-500 transition flex flex-col justify-between">
+                    <div>
+                        <div class="h-52 bg-slate-700 relative">
+                            <img src="${t.img || 'https://unsplash.com'}" alt="${t.name}" class="w-full h-full object-cover">
+                            <span class="absolute top-3 right-3 bg-slate-950/80 text-amber-400 px-3 py-1 rounded-full text-sm font-bold">${t.year}</span>
