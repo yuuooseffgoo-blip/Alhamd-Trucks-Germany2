@@ -16,7 +16,7 @@
             <div class="nav-links">
                 <a href="#fleet">الشاحنات المتاحة</a>
                 <a href="#order">طلب استيراد</a>
-                <button onclick="toggleAdmin()" class="btn-admin">⚙️ الإدارة</button>
+                <button onclick="toggleAdmin()" class="btn-admin">⚙️ الإدارة (<span id="ordersCount">0</span>)</button>
             </div>
         </div>
     </header>
@@ -33,12 +33,22 @@
         </div>
     </section>
 
+    <!-- لوحة الإدارة المطورة -->
     <section id="admin" class="admin-panel">
-        <div class="admin-box">
+        <div class="admin-box" style="max-width: 900px;">
             <div class="admin-header">
-                <h3>⚙️ لوحة تحكم شركة الحمد (إضافة شاحنة)</h3>
-                <button onclick="toggleAdmin()" style="background:none; border:none; color:#fff; cursor:pointer; font-size:1.1rem;">✖</button>
+                <h3>⚙️ لوحة تحكم شركة الحمد</h3>
+                <button onclick="toggleAdmin()" style="background:none; border:none; color:#fff; cursor:pointer; font-size:1.2rem;">✖</button>
             </div>
+
+            <!-- قسم طلبات الحجز الواردة -->
+            <div style="margin-bottom: 35px; border-bottom: 1px solid #334155; padding-bottom: 25px;">
+                <h4 style="color: #10b981; margin-bottom: 15px; font-size: 1.2rem;">📥 طلبات الحجز والاستيراد الواردة من العملاء</h4>
+                <div id="ordersList" style="display: grid; gap: 12px;"></div>
+            </div>
+
+            <!-- قسم إضافة شاحنة جديدة -->
+            <h4 style="color: #fbbf24; margin-bottom: 15px; font-size: 1.2rem;">🚛 إضافة شاحنة جديدة للمعرض</h4>
             <form id="addTruckForm" class="form-grid">
                 <input type="text" id="tName" placeholder="اسم الشاحنة (مثال: مرسيدس أكتروس 1848)" required>
                 <input type="number" id="tYear" placeholder="سنة الصنع (مثال: 2021)" required>
@@ -61,8 +71,8 @@
 
     <section id="order" class="order-section">
         <div class="order-box">
-            <h3>اطلب استيراد شاحنة بمواصفات خاصة</h3>
-            <p>حدد مواصفاتك وسيتواصل معك فريق شركة الحمد بأفضل العروض من ألمانيا</p>
+            <h3>احجز شاحنة أو اطلب استيراد بمواصفات خاصة</h3>
+            <p>سجل بياناتك وسيتم حفظ طلبك في إدارة شركة الحمد والتواصل معك فوراً</p>
             <form onsubmit="submitOrder(event)" class="space-y">
                 <div class="form-grid">
                     <select id="oBrand">
@@ -82,8 +92,8 @@
                     <input type="text" id="oName" placeholder="الاسم بالكامل" required>
                     <input type="tel" id="oPhone" placeholder="رقم الواتساب للتواصل" required>
                 </div>
-                <textarea id="oNotes" rows="3" placeholder="مواصفات إضافية (سنة الصنع، الكابينة، ريتاردر، الميزانية...)"></textarea>
-                <button type="submit" class="btn-whatsapp">إرسال الطلب إلى شركة الحمد عبر واتساب</button>
+                <textarea id="oNotes" rows="3" placeholder="اسم الشاحنة المختارة أو مواصفات إضافية..."></textarea>
+                <button type="submit" class="btn-whatsapp">تأكيد الحجز وإرسال الطلب</button>
             </form>
         </div>
     </section>

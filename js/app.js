@@ -25,6 +25,8 @@ let trucks = JSON.parse(localStorage.getItem('alhamdTrucks')) || [
     }
 ];
 
+let orders = JSON.parse(localStorage.getItem('alhamdOrders')) || [];
+
 function renderTrucks(data = trucks) {
     const grid = document.getElementById('trucksGrid');
     grid.innerHTML = data.map((t) => `
@@ -44,10 +46,45 @@ function renderTrucks(data = trucks) {
             </div>
             <div class="card-footer">
                 <span class="price">${t.price}</span>
-                <a href="#order" class="btn-book">احجز الآن</a>
+                <button onclick="selectTruck('${t.name} (${t.year})')" class="btn-book" style="border:none; cursor:pointer;">احجز الآن</button>
             </div>
         </div>
     `).join('');
+}
+
+function selectTruck(truckName) {
+    document.getElementById('oNotes').value = `طلب حجز الشاحنة: ${truckName}`;
+    document.getElementById('order').scrollIntoView({ behavior: 'smooth' });
+}
+
+function renderOrders() {
+    document.getElementById('ordersCount').innerText = orders.length;
+    const list = document.getElementById('ordersList');
+    if (orders.length === 0) {
+        list.innerHTML = `<p style="color:#94a3b8; font-size:0.95rem;">لا توجد طلبات حجز مسجلة حتى الآن.</p>`;
+        return;
+    }
+    list.innerHTML = orders.map((o, idx) => `
+        <div style="background:#1e293b; padding:15px; border-radius:10px; border:1px solid #334155; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
+            <div>
+                <div style="font-weight:bold; color:#fff; font-size:1.05rem;">👤 ${o.name} <span style="color:#fbbf24; font-size:0.85rem;">(${o.date})</span></div>
+                <div style="color:#cbd5e1; font-size:0.9rem; margin-top:4px;">📞 الهاتف: <strong>${o.phone}</strong> | 🚛 المطلوب: <strong>${o.brand} - ${o.axle}</strong></div>
+                ${o.notes ? `<div style="color:#94a3b8; font-size:0.85rem; margin-top:4px;">📝 ملاحظات: ${o.notes}</div>` : ''}
+            </div>
+            <div style="display:flex; gap:8px;">
+                <a href="https://wa.me{o.phone.replace(/[^0-9]/g, '')}" target="_blank" style="background:#10b981; color:#fff; padding:6px 12px; border-radius:6px; font-size:0.85rem; font-weight:bold;">واتساب العميل</a>
+                <button onclick="deleteOrder(${idx})" style="background:#ef4444; color:#fff; border:none; padding:6px 12px; border-radius:6px; font-size:0.85rem; cursor:pointer;">حذف</button>
+            </div>
+        </div>
+    `).join('');
+}
+
+function deleteOrder(index) {
+    if (confirm("هل تريد حذف هذا الطلب من الإدارة؟")) {
+        orders.splice(index, 1);
+        localStorage.setItem('alhamdOrders', JSON.stringify(orders));
+        renderOrders();
+    }
 }
 
 function filterTrucks() {
@@ -62,6 +99,7 @@ function toggleAdmin() {
         const pass = prompt("أدخل كلمة مرور إدارة شركة الحمد (1234):");
         if (pass === "1234") {
             adminSec.style.display = 'block';
+            renderOrders();
         } else {
             alert("كلمة المرور غير صحيحة!");
         }
@@ -89,14 +127,21 @@ document.getElementById('addTruckForm').addEventListener('submit', function(e) {
 
 function submitOrder(e) {
     e.preventDefault();
-    const brand = document.getElementById('oBrand').value;
-    const axle = document.getElementById('oAxle').value;
-    const name = document.getElementById('oName').value;
-    const phone = document.getElementById('oPhone').value;
-    const notes = document.getElementById('oNotes').value;
-    
-    const msg = `مرحباً شركة الحمد، لدي طلب استيراد شاحنة:%0A- الاسم: ${name}%0A- الهاتف: ${phone}%0A- الماركة: ${brand}%0A- الجر: ${axle}%0A- ملاحظات: ${notes}`;
-    window.open(`https://wa.me{msg}`, '_blank');
+    const newOrder = {
+        name: document.getElementById('oName').value,
+        phone: document.getElementById('oPhone').value,
+        brand: document.getElementById('oBrand').value,
+        axle: document.getElementById('oAxle').value,
+        notes: document.getElementById('oNotes').value,
+        date: new Date().toLocaleDateString('ar-EG')
+    };
+
+    orders.unshift(newOrder);
+    localStorage.setItem('alhamdOrders', JSON.stringify(orders));
+    renderOrders();
+    e.target.reset();
+    alert("✅ تم تسجيل حجزك بنجاح في إدارة شركة الحمد! سنتواصل معك قريباً.");
 }
 
 renderTrucks();
+renderOrders();
